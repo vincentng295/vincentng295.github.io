@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Đang tải…</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400;500&display=swap">
+<style>
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+img{max-width:100%}
+[hidden]{display:none!important}
+.err{color:var(--primary);text-align:center;padding:48px 16px}
+/* Layout: one column, hero card + 2-col grid of product cards (Material You tonal surfaces, dark green) */
+:root{
+  --bg:#10150f; --surface:#171d16; --surface-hi:#222a21; --surface-top:#2c352b;
+  --primary:#9bd78c; --on-primary:#06390f; --primary-cont:#1f5124; --on-primary-cont:#b6f4a5;
+  --secondary:#b8ccb0; --on-bg:#e0e4da; --on-var:#c1c9bc; --outline:#8b9387; --outline-var:#414940;
+  --font:'Roboto Flex',system-ui,sans-serif; --mono:'Roboto Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--on-bg);font-family:var(--font);line-height:1.6;font-size:16px;
+  padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--primary);outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+
+.hero{background:var(--primary-cont);color:var(--on-primary-cont);border-radius:36px;padding:40px 32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--primary);opacity:.12}
+.who{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface-top);border:3px solid var(--primary)}
+.chip{align-self:flex-start;font-family:var(--mono);font-size:13px;background:var(--bg);color:var(--primary);padding:6px 14px;border-radius:999px}
+.hero h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
+.hero p{max-width:56ch;font-size:1.1rem;color:var(--on-primary-cont);opacity:.92}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;position:relative;z-index:1}
+.btn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 22px;border-radius:999px;font-weight:500;font-size:.95rem;text-decoration:none;transition:filter .15s}
+.btn.fill{background:var(--primary);color:var(--on-primary)}
+.btn.tonal{background:var(--bg);color:var(--primary)}
+.btn:hover{filter:brightness(1.12)}
+
+.sec{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 8px 0}
+.sec h2{font-size:1.5rem;font-weight:500}
+.sec span{font-family:var(--mono);font-size:13px;color:var(--outline)}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--outline-var);border-radius:28px;padding:24px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.card:hover{background:var(--surface-hi)}
+.head{display:flex;gap:16px;align-items:center}
+.head img{width:64px;height:64px;border-radius:18px;flex:none;object-fit:cover;background:var(--surface-top)}
+.head div{min-width:0}
+.card h3{font-size:1.25rem;font-weight:500;line-height:1.25}
+.tag{font-family:var(--mono);font-size:12px;color:var(--secondary)}
+.card p{color:var(--on-var);font-size:.95rem;flex:1}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.link{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;font-size:.9rem;font-weight:500;text-decoration:none}
+.link.p{background:var(--primary);color:var(--on-primary)}
+.link.s{border:1px solid var(--outline);color:var(--primary)}
+.link:hover{filter:brightness(1.15)}
+.link.s:hover{background:var(--surface-top)}
+
+.about{background:var(--surface);border-radius:28px;padding:28px;display:grid;gap:12px}
+.about p{color:var(--on-var);max-width:65ch}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:var(--surface-top);color:var(--on-bg);border-radius:10px;padding:6px 12px;font-size:.85rem}
+footer{text-align:center;color:var(--outline);font-size:.85rem;padding-top:8px}
+@media(max-width:480px){.hero{padding:32px 22px;border-radius:28px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="err" id="status">Đang tải…</p></div>
+
+<script>
+/* Template: toàn bộ nội dung lấy từ info.json. Sửa info.json là đủ, không cần đụng file này. */
+(async () => {
+  const app = document.getElementById('app');
+  const $ = (tag, props = {}, ...kids) => {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (v == null || v === false) continue;
+      if (k === 'class') e.className = v; else e.setAttribute(k, v);
+    }
+    for (const kid of kids) if (kid != null) e.append(kid);
+    return e;
+  };
+  const isExternal = u => /^https?:\/\//i.test(u);
+  const anchor = (cls, l) => $('a', { class: cls, href: l.url, ...(isExternal(l.url) ? { rel: 'noopener' } : {}) }, l.label);
+  const setIcon = href => {
+    if (!href) return;
+    for (const rel of ['icon', 'apple-touch-icon']) {
+      let l = document.querySelector(`link[rel="${rel}"]`);
+      if (!l) { l = $('link', { rel }); document.head.append(l); }
+      l.href = href;
+    }
+  };
+
+  let d;
+  try {
+    const r = await fetch('info.json', { cache: 'no-cache' });
+    if (!r.ok) throw new Error(r.status);
+    d = await r.json();
+  } catch (e) {
+    document.title = 'Lỗi';
+    document.getElementById('status').textContent = 'Không tải được info.json. Hãy mở trang qua máy chủ web (không mở trực tiếp file://).';
+    return;
+  }
+
+  const name = d.name || d.nickname || '';
+  const intro = Array.isArray(d.introduction) ? d.introduction : [d.introduction].filter(Boolean);
+  const [headline, ...rest] = intro;
+  const projects = d.project || [];
+
+  document.documentElement.lang = d.lang || 'vi';
+  document.title = d.title || name;
+  setIcon(d.avatar);
+
+  app.replaceChildren();
+
+  /* Hero */
+  const chipText = [d.nickname, d.website].filter(Boolean).join(' · ');
+  app.append($('header', { class: 'hero' },
+    $('div', { class: 'who' },
+      d.avatar && $('img', { class: 'avatar', src: d.avatar, alt: 'Ảnh đại diện ' + name, width: 88, height: 88 }),
+      chipText && $('span', { class: 'chip' }, chipText)),
+    headline && $('h1', {}, headline),
+    ...rest.map(t => $('p', {}, t)),
+    (d.buttons || []).length ? $('div', { class: 'actions' },
+      ...d.buttons.map(b => anchor('btn ' + (b.style === 'tonal' ? 'tonal' : 'fill'), b))) : null));
+
+  /* Projects */
+  if (projects.length) {
+    app.append($('div', { class: 'sec', id: 'san-pham' },
+      $('h2', {}, d.projectsTitle || 'Sản phẩm'),
+      $('span', {}, projects.length + ' ' + (d.projectsCountLabel || 'dự án'))));
+    app.append($('main', { class: 'grid' }, ...projects.map(p =>
+      $('article', { class: 'card' },
+        $('div', { class: 'head' },
+          p.icon && $('img', { src: p.icon, alt: 'Biểu tượng ' + p.name }),
+          $('div', {}, $('h3', {}, p.name), p.tag && $('div', { class: 'tag' }, p.tag))),
+        p.description && $('p', {}, p.description),
+        (p.links || []).length ? $('div', { class: 'links' },
+          ...p.links.map((l, i) => anchor('link ' + ((l.style ? l.style === 'primary' : i === 0) ? 'p' : 's'), l))) : null))));
+  }
+
+  /* About */
+  const a = d.about;
+  if (a) app.append($('section', { class: 'about' },
+    $('h2', { style: 'font-size:1.5rem;font-weight:500' }, a.title || 'Về mình'),
+    a.text && $('p', {}, a.text),
+    (a.skills || []).length ? $('div', { class: 'pills' }, ...a.skills.map(s => $('span', {}, s))) : null));
+
+  if (d.footer) app.append($('footer', {}, d.footer));
+})();
+</script>
+</body>
+</html>
