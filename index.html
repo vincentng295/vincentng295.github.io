@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="icon" type="image/png" href="assets/huskydg.png"><link rel="apple-touch-icon" href="assets/huskydg.png"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>HuskyDG</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,400;8..144,500;8..144,700&family=Roboto+Mono:wght@400;500&display=swap">
@@ -22,6 +22,8 @@ h1,h2,h3{text-wrap:balance}
 
 .hero{background:var(--primary-cont);color:var(--on-primary-cont);border-radius:36px;padding:40px 32px;display:flex;flex-direction:column;gap:16px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:var(--primary);opacity:.12}
+.who{display:flex;align-items:center;gap:16px;flex-wrap:wrap;position:relative;z-index:1}
+.avatar{width:88px;height:88px;border-radius:50%;object-fit:cover;flex:none;background:var(--surface-top);border:3px solid var(--primary)}
 .chip{align-self:flex-start;font-family:var(--mono);font-size:13px;background:var(--bg);color:var(--primary);padding:6px 14px;border-radius:999px}
 .hero h1{font-size:clamp(2.4rem,8vw,4rem);line-height:1.05;font-weight:700;letter-spacing:-.02em}
 .hero p{max-width:56ch;font-size:1.1rem;color:var(--on-primary-cont);opacity:.92}
@@ -62,7 +64,7 @@ footer{text-align:center;color:var(--outline);font-size:.85rem;padding-top:8px}
 
 <div class="wrap">
   <header class="hero">
-    <span class="chip">vincentng295 · huskydg.io.vn</span>
+    <div class="who"><img class="avatar" src="assets/huskydg.png" alt="Ảnh đại diện HuskyDG" width="88" height="88"><span class="chip">vincentng295 · huskydg.io.vn</span></div>
     <h1>Chào, mình là HuskyDG</h1>
     <p>Mình làm những công cụ mã nguồn mở cho Android và mạng: từ định tuyến proxy cấp hệ thống đến game giáo dục và Việt hóa game. Tất cả đều miễn phí.</p>
     <div class="actions">
