@@ -1,0 +1,120 @@
+{
+  "lang": "vi",
+  "nickname": "vincentng295",
+  "website": "huskydg.io.vn",
+  "name": "HuskyDG",
+  "title": "HuskyDG",
+  "avatar": "assets/huskydg.png",
+  "introduction": [
+    "Chào, mình là HuskyDG",
+    "Mình làm những công cụ mã nguồn mở cho Android và mạng: từ định tuyến proxy cấp hệ thống đến game giáo dục và Việt hóa game. Tất cả đều miễn phí."
+  ],
+  "buttons": [
+    {
+      "label": "Xem sản phẩm",
+      "url": "#san-pham",
+      "style": "fill"
+    },
+    {
+      "label": "GitHub",
+      "url": "https://github.com/vincentng295",
+      "style": "tonal"
+    }
+  ],
+  "projectsTitle": "Sản phẩm",
+  "projectsCountLabel": "dự án",
+  "project": [
+    {
+      "name": "Magic V2Ray",
+      "icon": "assets/magicv2ray.png",
+      "tag": "proxy · Xray-core",
+      "description": "Công cụ định tuyến proxy trong suốt cấp hệ thống, chạy trên nền Xray-core.",
+      "links": [
+        {
+          "label": "Trang chủ",
+          "url": "https://magicv2ray.huskydg.io.vn"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/magic_v2ray"
+        }
+      ]
+    },
+    {
+      "name": "AdAway Magic V2Ray",
+      "icon": "assets/adaway-magicv2ray.png",
+      "tag": "Android · chặn quảng cáo",
+      "description": "Bản AdAway dùng Magic V2Ray làm bộ chặn quảng cáo: nạp danh sách host thẳng vào Xray, không cần VPN riêng và không chạy nền. Ở chế độ root chỉ còn xray-core.",
+      "links": [
+        {
+          "label": "Tải APK",
+          "url": "https://github.com/vincentng295/AdAway-MagicV2Ray/releases/latest/download/app-release.apk"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/AdAway-MagicV2Ray"
+        }
+      ]
+    },
+    {
+      "name": "1.1.1.1 WARP Lite",
+      "icon": "assets/warplite.png",
+      "tag": "Android · WireGuard",
+      "description": "Ứng dụng Android lấy cấu hình WARP WireGuard miễn phí và chuyển cho Magic V2Ray qua API kết nối.",
+      "links": [
+        {
+          "label": "Trang chủ",
+          "url": "https://huskydg.io.vn/WARPLite-Android/"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/WARPLite-Android"
+        }
+      ]
+    },
+    {
+      "name": "Cướp Cờ Đáp Án AI",
+      "icon": "assets/sanco.png",
+      "tag": "game · THCS",
+      "description": "Săn cờ đáp án AI dành cho học sinh cấp 2: máy chủ game chiến thuật từ 1v1 đến 5v5.",
+      "links": [
+        {
+          "label": "Chơi ngay",
+          "url": "https://flag-ai.huskydg.io.vn/"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/flag-AI"
+        }
+      ]
+    },
+    {
+      "name": "Crave Saga X VN",
+      "icon": "assets/cravesagax.jpg",
+      "tag": "Android · Việt hóa",
+      "description": "Vesteria giờ đã nói tiếng Việt. Tiện ích tự động Việt hóa và tối ưu hiển thị cho Crave Saga X, thế giới song song nơi thiên thần và ác quỷ tranh giành vận mệnh nhân loại. Miễn phí, mã nguồn mở.",
+      "links": [
+        {
+          "label": "Trang chủ",
+          "url": "https://crave-saga-x-vn.huskydg.io.vn/"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/cravesagaxvn-app"
+        }
+      ]
+    }
+  ],
+  "about": {
+    "title": "Về mình",
+    "text": "Mình viết phần mềm theo hướng mở: ai cũng đọc được mã nguồn, dùng và góp ý trên GitHub.",
+    "skills": [
+      "Android",
+      "Xray-core",
+      "WireGuard",
+      "Mã nguồn mở",
+      "Việt hóa"
+    ]
+  },
+  "footer": "© HuskyDG · huskydg.io.vn"
+}
