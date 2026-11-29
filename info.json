@@ -48,7 +48,7 @@
       "links": [
         {
           "label": "Tải APK",
-          "url": "https://github.com/vincentng295/AdAway-MagicV2Ray/releases/latest/download/app-release.apk"
+          "url": "https://github.com/vincentng295/AdAway-MagicV2Ray/releases/latest"
         },
         {
           "label": "Mã nguồn",
@@ -69,6 +69,22 @@
         {
           "label": "Mã nguồn",
           "url": "https://github.com/vincentng295/WARPLite-Android"
+        }
+      ]
+    },
+    {
+      "name": "Free Proxy Hub",
+      "icon": "assets/freeproxyhub.png",
+      "tag": "Android · proxy",
+      "description": "Ứng dụng Android lấy proxy miễn phí từ ProxyScrape và kết nối qua Magic V2Ray: tự chọn proxy, chọn thủ công hoặc nối chain sau node của bạn.",
+      "links": [
+        {
+          "label": "Tải APK",
+          "url": "https://github.com/vincentng295/FreeProxyHub/releases/latest"
+        },
+        {
+          "label": "Mã nguồn",
+          "url": "https://github.com/vincentng295/FreeProxyHub"
         }
       ]
     },
