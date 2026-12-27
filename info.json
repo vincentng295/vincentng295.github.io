@@ -26,7 +26,7 @@
   "project": [
     {
       "name": "Magic V2Ray",
-      "icon": "assets/magicv2ray.png",
+      "icon": "assets/magicv2ray_200x200.png",
       "tag": "proxy · Xray-core",
       "description": "Công cụ định tuyến proxy trong suốt cấp hệ thống, chạy trên nền Xray-core.",
       "links": [
@@ -42,7 +42,7 @@
     },
     {
       "name": "Magic Browser",
-      "icon": "assets/magicbrowser.png",
+      "icon": "assets/magicbrowser_200x200.png",
       "tag": "proxy · free-internet",
       "description": "Trình duyệt Android mã nguồn kết nối qua Cloudflare Workers, giúp mở chặn truy cập web và ẩn hoàn toàn tên miền lẫn lưu lượng duyệt web khỏi kẻ tấn công bằng TLS 1.3 + ECH.",
       "links": [
